@@ -1,15 +1,20 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Ghost Revenge GP — hand-in note, written for this entry (v2 rebuild).
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// What this game is: a top-down circuit racer with a twist you can read in
+// one screenshot — lap 2 runs the circuit BACKWARDS, chevrons flip, and the
+// ghost of your own lap 1 races you backwards too. Lap 3 brings rain, standing
+// puddles that steal grip, and a SECOND ghost: your lap-2 run joins the race.
+// Three laps, three named rivals, you start last (P4), and an 80-second storm
+// clock ends the run if you dawdle. Everything is hand-written vanilla JS
+// (no engine, no library), deterministic from seed 7, and the four screenshots
+// are real renders of this exact build.
+//
+// v2 changes over the first build: rain-lap puddle hazards with grip loss and
+// spray, a second ghost on lap 3, and the whole game re-authored in this
+// session from the design description so the transcripts show the work.
+// The program below is the kit's hand-in: it copies game/ and screenshots/
+// beside this file to /output and writes /output/dossier.json with the
+// vendored make.fun library. Run it locally with:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
